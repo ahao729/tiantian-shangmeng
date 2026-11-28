@@ -56,6 +56,13 @@ export default function MemberSide({
     lockUntil.current = Date.now() + 900;
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
+
+    // 窄屏横向标签条：把当前项滚到可视区域中央，避免选中的项在屏幕外
+    const nav = document.querySelector<HTMLElement>(".side-nav");
+    const el = nav?.querySelector<HTMLElement>(`a[href="#${id}"]`);
+    if (nav && el && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollTo({ left: el.offsetLeft - (nav.clientWidth - el.clientWidth) / 2, behavior: "smooth" });
+    }
   };
 
   return (

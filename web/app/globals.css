@@ -911,3 +911,19 @@ img{display:block;max-width:100%}
     border-left: 1px solid var(--line);
   }
 }
+
+/* ---- 会员中心窄屏：标签条吸顶，随时可切换 ---- */
+@media (max-width: 1080px) {
+  .side-nav {
+    position: sticky;
+    top: 80px;
+    z-index: 40;
+    border-radius: 0;
+    box-shadow: 0 8px 20px rgba(0, 38, 83, .08);
+  }
+  .panel[id] { scroll-margin-top: 156px; }
+}
+@media (max-width: 820px) {
+  .side-nav { top: 68px; }
+  .panel[id] { scroll-margin-top: 144px; }
+}
