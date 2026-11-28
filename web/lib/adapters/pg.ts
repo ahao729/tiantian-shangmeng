@@ -23,7 +23,14 @@ import {
 let _pool: Pool | null = null;
 function pool(): Pool {
   if (!_pool) {
-    _pool = new Pool({ connectionString: databaseUrl(), max: 5 });
+    _pool = new Pool({
+      connectionString: databaseUrl(),
+      // Serverless 场景：控制连接数并及时释放，避免占满 Neon 连接池
+      max: Number(process.env.PG_POOL_MAX || 3),
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 10_000,
+      allowExitOnIdle: true,
+    });
   }
   return _pool;
 }
