@@ -58,7 +58,7 @@ export default function SettingsForm({ initial }: { initial: Fields }) {
   return (
     <>
       <div className="panel">
-        <div className="panel-head"><h2>平台信息</h2><span className="form-hint">用于页脚与对外展示</span></div>
+        <div className="panel-head"><h2>平台信息</h2><span className="form-hint">已存入数据库；接入前台页脚可后续开启</span></div>
         <div className="form-grid">
           {LABELS.map((f) => (
             <div className={f.key === "slogan" || f.key === "icp" ? "field full" : "field"} key={f.key}>
