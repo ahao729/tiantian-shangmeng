@@ -101,6 +101,7 @@ function db(): any {
     try { d.exec(sql); } catch { /* 已存在 */ }
   }
   seed(d);
+  ensureDemoAccounts(d);
   _db = d;
   return d;
 }
@@ -143,6 +144,17 @@ function seed(d: any) {
       d.prepare("INSERT INTO enrollments (id, user_id, course_slug, order_id, created_at) VALUES (?,?,?,?,?)")
         .run("E2026001", u.id, "growth-camp", o1, new Date(now - 86400000).toISOString());
     }
+  }
+}
+
+
+/** 演示账号密码兜底：每次启动校正密码，避免历史数据/短信注册导致演示账号无法登录 */
+function ensureDemoAccounts(d: any) {
+  const stmt = d.prepare(
+    "INSERT INTO users (id, phone, password, name, company, role, level, status, expiry, created_at) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(phone) DO UPDATE SET password = excluded.password, role = excluded.role"
+  );
+  for (const u of seedUsers()) {
+    stmt.run(randomUUID(), u.phone, u.password, u.name, u.company, u.role, u.level, u.status, u.expiry, new Date().toISOString());
   }
 }
 

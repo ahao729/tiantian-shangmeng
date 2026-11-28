@@ -86,6 +86,16 @@ CREATE TABLE IF NOT EXISTS enrollments (
 `;
 
 
+
+async function ensureDemoAccounts(): Promise<void> {
+  for (const u of seedUsers()) {
+    await pool().query(
+      "INSERT INTO users (id, phone, password, name, company, role, level, status, expiry, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (phone) DO UPDATE SET password = EXCLUDED.password, role = EXCLUDED.role",
+      [randomUUID(), u.phone, u.password, u.name, u.company, u.role, u.level, u.status, u.expiry, new Date().toISOString()]
+    );
+  }
+}
+
 async function seedOrders(client: PoolClient): Promise<void> {
   const memberUser = await client.query("SELECT id FROM users WHERE phone = $1", ["13900000000"]);
   if (!memberUser.rows[0]) return;
@@ -117,6 +127,7 @@ async function init(): Promise<void> {
     await seed();
     return;
   }
+  await ensureDemoAccounts();
   const o = await pool().query("SELECT COUNT(*)::int AS c FROM orders");
   if (Number(o.rows[0].c) === 0) {
     const client = await pool().connect();
