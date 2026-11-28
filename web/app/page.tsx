@@ -78,7 +78,7 @@ export default function HomePage() {
         <div className="container founder-inner">
           <div className="founder-media">
             <div className="avatar-ring">
-              <img src="/images/founder-avatar.jpg?v=3" alt="邢昊天 邢总" />
+              <img src="/images/founder-avatar.jpg?v=4" alt="邢昊天 邢总" />
             </div>
           </div>
           <div className="founder-copy">
