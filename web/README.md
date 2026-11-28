@@ -1,5 +1,7 @@
 # 天天商盟 · Next.js 工程
 
+**线上（Vercel）**：https://ttsm-three.vercel.app · 数据库：Neon Postgres（Singapore）
+
 静态原型（15 个 HTML 页面）重构为：**共享组件 + App Router 路由 + 自建后端（SQLite / Postgres 双适配 + 会话鉴权 + CRUD）**，视觉复用原 `site.css`。
 
 ## 技术栈
@@ -112,7 +114,8 @@ web/
 | POST | `/api/leads` | 公开 |
 | POST | `/api/auth/sms/send` · `/api/auth/sms/login` | 公开 |
 | POST | `/api/upload` | admin |
-| GET | `/api/uploads/[...key]` | 公开（仅本地存储） |
+| GET | `/api/uploads/[...key]` | 公开（本地或 S3 代理） |
+| GET | `/api/health` | 公开（数据库类型与数据量自检） |
 | GET/POST | `/api/orders` · `/api/orders?all=1`（管理员查全部） | 登录 |
 | GET/PATCH | `/api/orders/[id]`（`action`: `pay` / `cancel` / `refund`） | 本人 / admin |
 
@@ -128,7 +131,9 @@ web/
 
 - `lib/storage.ts` 提供存储抽象，两种驱动：
   - `local`（默认）：写入 `data/uploads/<年-月>/<uuid>.<ext>`，通过 `/api/uploads/*` 输出
-  - `s3`：配置 `S3_BUCKET` 即启用，兼容 AWS S3 / MinIO / 阿里云 OSS（S3 协议），支持 `S3_ENDPOINT`、`S3_PUBLIC_BASE`
+  - `s3`：配置桶名即启用，兼容 AWS S3 / MinIO / 阿里云 OSS（S3 协议）
+    - 变量名同时支持 `S3_BUCKET` 与 Vercel「Amazon S3」集成的 `AWS_BUCKET_NAME` / `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` / `AWS_REGION`
+    - 默认通过 `/api/uploads/*` **应用内代理**读取对象，因此**桶可以是私有的**；配置 `S3_PUBLIC_BASE`（CDN）则直接返回 CDN 地址
 - 校验：仅 JPG/PNG/WebP、≤ 2MB；仅管理员可上传
 - 后台「课程管理」「资讯管理」表格内即可上传封面，上传后自动 PATCH 到对应记录
 - 封面会渲染在课程卡片、课程详情页 Banner、资讯置顶卡与资讯详情页
