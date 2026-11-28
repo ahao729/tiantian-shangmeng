@@ -2,6 +2,7 @@ import { Pool, type PoolClient } from "pg";
 import { randomUUID } from "node:crypto";
 import { seedUsers, seedMembers, seedApplicationsData, seedCoursesData, seedArticlesData } from "./seed";
 import { getPlan, addMonths, today } from "../plans";
+import { databaseUrl } from "../db-url";
 import {
   type Repo,
   type UserRow,
@@ -22,7 +23,7 @@ import {
 let _pool: Pool | null = null;
 function pool(): Pool {
   if (!_pool) {
-    _pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+    _pool = new Pool({ connectionString: databaseUrl(), max: 5 });
   }
   return _pool;
 }

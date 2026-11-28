@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import { hashPassword } from "../password";
 import { seedUsers, seedMembers, seedApplicationsData, seedCoursesData, seedArticlesData } from "./seed";
 import { getPlan, addMonths, today } from "../plans";
+import { databaseUrl } from "../db-url";
 import {
   type Repo,
   type UserRow,
@@ -83,10 +84,10 @@ CREATE TABLE IF NOT EXISTS enrollments (
 function db(): any {
   if (_db) return _db;
   // Serverless（如 Vercel）文件系统只读，未配置 Postgres 时降级到 /tmp（仅本实例有效，不持久）
-  const dir = process.env.VERCEL && !process.env.DATABASE_URL
+  const dir = process.env.VERCEL && !databaseUrl()
     ? path.join("/tmp", "tt-sqlite")
     : path.join(process.cwd(), "data");
-  if (process.env.VERCEL && !process.env.DATABASE_URL) {
+  if (process.env.VERCEL && !databaseUrl()) {
     console.warn("[db] Vercel 环境未配置 DATABASE_URL，已降级为临时 SQLite（数据不会持久化）");
   }
   fs.mkdirSync(dir, { recursive: true });

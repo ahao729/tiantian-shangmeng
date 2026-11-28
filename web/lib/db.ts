@@ -1,4 +1,5 @@
 import { sqliteRepo } from "./adapters/sqlite";
+import { databaseUrl } from "./db-url";
 import { pgRepo } from "./adapters/pg";
 
 export * from "./adapters/types";
@@ -8,9 +9,9 @@ export * from "./adapters/types";
  * - 配置了 DATABASE_URL → 使用 Postgres
  * - 否则 → 使用本地 SQLite（web/data/app.db），零配置即可运行
  */
-const repo = process.env.DATABASE_URL ? pgRepo : sqliteRepo;
+const repo = databaseUrl() ? pgRepo : sqliteRepo;
 
-export const mode = process.env.DATABASE_URL ? "postgres" : "sqlite";
+export const mode = databaseUrl() ? "postgres" : "sqlite";
 
 export const findUserByPhone = repo.findUserByPhone.bind(repo);
 export const createUser = repo.createUser.bind(repo);
