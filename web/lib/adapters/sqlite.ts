@@ -423,4 +423,10 @@ export const sqliteRepo: Repo = {
   async updateUserPassword(id, passwordHash) {
     db().prepare("UPDATE users SET password = ? WHERE id = ?").run(passwordHash, id);
   },
+  async updateUserProfile(id, patch) {
+    const keys = (Object.keys(patch) as ("name" | "company")[]).filter((k) => typeof patch[k] === "string");
+    if (keys.length === 0) return;
+    db().prepare(`UPDATE users SET ${keys.map((k) => `${k} = ?`).join(", ")} WHERE id = ?`)
+      .run(...keys.map((k) => patch[k] as string), id);
+  },
 };

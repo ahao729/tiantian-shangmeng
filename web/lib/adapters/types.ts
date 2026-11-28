@@ -179,6 +179,7 @@ export interface Repo {
   getSettings(): Promise<Record<string, string>>;
   saveSettings(patch: Record<string, string>): Promise<void>;
   updateUserPassword(id: string, passwordHash: string): Promise<void>;
+  updateUserProfile(id: string, patch: { name?: string; company?: string }): Promise<void>;
 }
 
 export const MEMBER_FIELDS = ["short", "name", "industry", "city", "desc", "contact", "phone", "level", "status", "expiry"];

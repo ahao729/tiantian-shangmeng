@@ -61,3 +61,4 @@ export const updateLead = repo.updateLead.bind(repo);
 export const getSettings = repo.getSettings.bind(repo);
 export const saveSettings = repo.saveSettings.bind(repo);
 export const updateUserPassword = repo.updateUserPassword.bind(repo);
+export const updateUserProfile = repo.updateUserProfile.bind(repo);

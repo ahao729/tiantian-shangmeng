@@ -122,6 +122,7 @@ web/
 | PATCH | `/api/leads/[id]`（`status` / `note`） | admin |
 | GET/PATCH | `/api/settings` | admin |
 | POST | `/api/auth/password` | 登录（修改自己密码） |
+| PATCH | `/api/members/me` | 登录（修改自己的联系人/企业名称） |
 | GET/POST | `/api/orders` · `/api/orders?all=1`（管理员查全部） | 登录 |
 | GET/PATCH | `/api/orders/[id]`（`action`: `pay` / `cancel` / `refund`） | 本人 / admin |
 

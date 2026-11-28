@@ -577,4 +577,11 @@ export const pgRepo: Repo = {
     await ready();
     await pool().query("UPDATE users SET password = $1 WHERE id = $2", [passwordHash, id]);
   },
+  async updateUserProfile(id, patch) {
+    await ready();
+    const keys = (Object.keys(patch) as ("name" | "company")[]).filter((k) => typeof patch[k] === "string");
+    if (keys.length === 0) return;
+    const sets = keys.map((k, i) => `${k} = $${i + 1}`).join(", ");
+    await pool().query(`UPDATE users SET ${sets} WHERE id = $${keys.length + 1}`, [...keys.map((k) => patch[k] as string), id]);
+  },
 };
