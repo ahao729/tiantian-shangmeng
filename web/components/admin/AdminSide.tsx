@@ -22,8 +22,8 @@ const GROUPS = [
       { href: "/admin/events", label: "活动管理", icon: "calendar" },
     ],
   },
-  { title: "线索", items: [{ href: "#", label: "咨询线索", icon: "link" }] },
-  { title: "系统", items: [{ href: "#", label: "系统设置", icon: "target" }] },
+  { title: "线索", items: [{ href: "/admin/leads", label: "咨询线索", icon: "link" }] },
+  { title: "系统", items: [{ href: "/admin/settings", label: "系统设置", icon: "target" }] },
 ];
 
 export default function AdminSide() {
