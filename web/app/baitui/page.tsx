@@ -66,7 +66,7 @@ export default function BaituiPage() {
             {teachers.map((t) => (
               <article className={"teacher-card" + (t.founder ? " is-founder" : "")} key={t.name + t.role}>
                 <div className="teacher-avatar">
-                  {t.founder ? <img src="/images/founder-avatar.jpg?v=2" alt={t.name} /> : t.initial}
+                  {t.founder ? <img src="/images/founder-avatar.jpg?v=3" alt={t.name} /> : t.initial}
                 </div>
                 <h4>{t.name}</h4>
                 <p className="teacher-role">{t.role}</p>
