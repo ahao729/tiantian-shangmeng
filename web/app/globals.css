@@ -921,6 +921,8 @@ img{display:block;max-width:100%}
     border-radius: 0;
     box-shadow: 0 8px 20px rgba(0, 38, 83, .08);
   }
+  /* 用 flex 列布局：侧栏的包含块变成整块内容区，sticky 才会生效 */
+  .console { display: flex; flex-direction: column; gap: 24px; align-items: stretch; }
   .panel[id] { scroll-margin-top: 156px; }
 }
 @media (max-width: 820px) {
