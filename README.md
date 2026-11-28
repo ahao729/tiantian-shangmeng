@@ -41,4 +41,4 @@ pnpm dev            # http://localhost:3100
 ## 部署
 
 - Docker：`cd web && docker compose up --build -d`
-- Vercel：Root Directory 设为 `web`，配置 `DATABASE_URL`（托管 Postgres）
+- Vercel：Root Directory 设为 `web`，配置 `DATABASE_URL`（托管 Postgres），详见 [web/DEPLOY-VERCEL.md](web/DEPLOY-VERCEL.md)
