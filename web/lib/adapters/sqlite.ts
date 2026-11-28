@@ -1,4 +1,4 @@
-import { DatabaseSync } from "node:sqlite";
+import { createRequire } from "node:module";
 import path from "node:path";
 import fs from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -21,7 +21,16 @@ import {
   ARTICLE_FIELDS,
 } from "./types";
 
-let _db: DatabaseSync | null = null;
+let _db: any = null;
+let DatabaseSyncCtor: any = null;
+
+/** 延迟加载 node:sqlite：仅在使用 SQLite 时才会 require，Postgres 模式下完全不会触发 */
+function getDatabaseSync() {
+  if (!DatabaseSyncCtor) {
+    DatabaseSyncCtor = createRequire(import.meta.url)("node:sqlite").DatabaseSync;
+  }
+  return DatabaseSyncCtor;
+}
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
@@ -71,11 +80,11 @@ CREATE TABLE IF NOT EXISTS enrollments (
 );
 `;
 
-function db(): DatabaseSync {
+function db(): any {
   if (_db) return _db;
   const dir = path.join(process.cwd(), "data");
   fs.mkdirSync(dir, { recursive: true });
-  const d = new DatabaseSync(path.join(dir, "app.db"));
+  const d = new (getDatabaseSync())(path.join(dir, "app.db"));
   d.exec("PRAGMA journal_mode = WAL;");
   d.exec(SCHEMA);
   for (const sql of [
@@ -89,12 +98,12 @@ function db(): DatabaseSync {
   return d;
 }
 
-function count(d: DatabaseSync, table: string): number {
+function count(d: any, table: string): number {
   const row = d.prepare(`SELECT COUNT(*) AS c FROM ${table}`).get() as { c: number };
   return Number(row?.c ?? 0);
 }
 
-function seed(d: DatabaseSync) {
+function seed(d: any) {
   if (count(d, "users") === 0) {
     const ins = d.prepare("INSERT INTO users (id, phone, password, name, company, role, level, status, expiry, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)");
     for (const u of seedUsers()) ins.run(randomUUID(), u.phone, u.password, u.name, u.company, u.role, u.level, u.status, u.expiry, new Date().toISOString());

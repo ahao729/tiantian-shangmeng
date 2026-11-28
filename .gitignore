@@ -10,3 +10,5 @@ web/.env.local
 web/.env*.local
 shots/
 *.log
+
+.deploy_key*
