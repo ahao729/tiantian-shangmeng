@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import LogoutButton from "@/components/LogoutButton";
 
@@ -25,13 +25,23 @@ export default function MemberSide({
   status: string;
 }) {
   const [active, setActive] = useState("overview");
+  // 点击后短暂锁定，避免平滑滚动过程中的中间状态让高亮乱跳
+  const lockUntil = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
-      let cur = "overview";
+      if (Date.now() < lockUntil.current) return;
+
+      const doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+        setActive(ITEMS[ITEMS.length - 1].id);
+        return;
+      }
+
+      let cur = ITEMS[0].id;
       for (const it of ITEMS) {
         const el = document.getElementById(it.id);
-        if (el && el.getBoundingClientRect().top <= 160) cur = it.id;
+        if (el && el.getBoundingClientRect().top <= 170) cur = it.id;
       }
       setActive(cur);
     };
@@ -39,6 +49,14 @@ export default function MemberSide({
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const go = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    setActive(id);
+    lockUntil.current = Date.now() + 900;
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", `#${id}`);
+  };
 
   return (
     <aside className="side-nav">
@@ -51,13 +69,13 @@ export default function MemberSide({
           key={it.id}
           href={`#${it.id}`}
           className={active === it.id ? "is-active" : undefined}
-          onClick={() => setActive(it.id)}
+          onClick={go(it.id)}
         >
           <Icon name={it.icon} />
           {it.label}
         </a>
       ))}
-      <div style={{ padding: "12px 12px 4px", borderTop: "1px solid var(--line)", marginTop: 8 }}>
+      <div className="side-foot">
         <LogoutButton className="link-mini" />
       </div>
     </aside>
