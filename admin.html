@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据看板 | 天天商盟运营后台</title>
+<meta name="description" content="天天商盟运营后台 - 数据看板">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="admin">
+<aside class="admin-side">
+  <div class="admin-brand">
+    <span class="brand-mark">盟</span>
+    <div><b>天天商盟</b><small>ADMIN CONSOLE</small></div>
+  </div>
+  <div class="group">运营</div>
+  <a href="admin.html" class="is-active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>数据看板</a>
+  <a href="admin-members.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>会员管理</a>
+  <a href="admin-applications.html"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>入会申请</a>
+  <div class="group">内容</div>
+  <a href="admin-courses.html"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg>课程管理</a>
+  <a href="admin-news.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>资讯管理</a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>活动管理</a>
+  <div class="group">线索</div>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9Z"/></svg>咨询线索</a>
+  <div class="group">系统</div>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>系统设置</a>
+</aside>
+  <div>
+    <div class="admin-top">
+      <h1>数据看板</h1>
+      <div class="admin-user"><span>管理员 admin</span><span class="av">管</span><a class="link" href="index.html">退出</a></div>
+    </div>
+    <div class="admin-body">
+      <div class="stat-cards">
+        <div class="stat-card"><span>会员总数</span><b>528</b><i>较上月 +6.8%</i></div>
+        <div class="stat-card"><span>本月新增</span><b>36</b><i>较上月 +12.5%</i></div>
+        <div class="stat-card"><span>待审申请</span><b>8</b><i>需尽快处理</i></div>
+        <div class="stat-card"><span>课程报名</span><b>214</b><i>较上月 +9.2%</i></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>近 7 日新增会员</h2><a href="#">导出数据</a></div>
+        <div class="chart">
+          <div class="bar"><i style="--h:46%"></i><span>12.01</span></div>
+          <div class="bar"><i style="--h:62%"></i><span>12.02</span></div>
+          <div class="bar"><i style="--h:54%"></i><span>12.03</span></div>
+          <div class="bar"><i style="--h:78%"></i><span>12.04</span></div>
+          <div class="bar"><i style="--h:69%"></i><span>12.05</span></div>
+          <div class="bar"><i style="--h:88%"></i><span>12.06</span></div>
+          <div class="bar"><i style="--h:74%"></i><span>12.07</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>待审核入会申请</h2><a href="#">全部申请 →</a></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>企业名称</th><th>行业</th><th>申请等级</th><th>提交时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td class="t-strong">恒信实业</td><td>智能制造</td><td>理事单位</td><td>11.27</td><td><a class="link-mini" href="#">通过</a><a class="link-mini" href="#">驳回</a></td></tr>
+              <tr><td class="t-strong">绿源食品</td><td>食品加工</td><td>普通会员</td><td>11.27</td><td><a class="link-mini" href="#">通过</a><a class="link-mini" href="#">驳回</a></td></tr>
+              <tr><td class="t-strong">远航物流</td><td>现代物流</td><td>副会长单位</td><td>11.26</td><td><a class="link-mini" href="#">通过</a><a class="link-mini" href="#">驳回</a></td></tr>
+              <tr><td class="t-strong">宏图地产</td><td>房地产</td><td>理事单位</td><td>11.26</td><td><a class="link-mini" href="#">通过</a><a class="link-mini" href="#">驳回</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>最新咨询线索</h2><a href="#">全部线索 →</a></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>企业</th><th>联系人</th><th>需求</th><th>来源</th><th>处理状态</th></tr></thead>
+            <tbody>
+              <tr><td class="t-strong">某科技公司</td><td>张先生</td><td>组织咨询</td><td>官网表单</td><td><span class="badge badge-wait">待跟进</span></td></tr>
+              <tr><td class="t-strong">某连锁品牌</td><td>李女士</td><td>企业内训</td><td>公众号</td><td><span class="badge badge-info">跟进中</span></td></tr>
+              <tr><td class="t-strong">某制造集团</td><td>王先生</td><td>商学院搭建</td><td>官网表单</td><td><span class="badge badge-ok">已签约</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

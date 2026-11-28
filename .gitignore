@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.pnpm-store/
+web/node_modules/
+web/.next/
+web/data/
+web/.pgdata/
+web/.env
+web/.env.local
+web/.env*.local
+shots/
+*.log

@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tiantian
+      POSTGRES_PASSWORD: tiantian
+      POSTGRES_DB: tiantian
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tiantian -d tiantian"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgres://tiantian:tiantian@db:5432/tiantian
+      NODE_ENV: production
+    ports:
+      - "3100:3100"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

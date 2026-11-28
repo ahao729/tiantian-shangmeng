@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 / 注册 | 天天商盟</title>
+<meta name="description" content="登录天天商盟，查看会员权益、报名课程、管理企业资料。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="auth">
+  <a class="auth-back" href="index.html">← 返回首页</a>
+  <div class="auth-card">
+    <div class="brand auth-logo">
+      <span class="brand-mark">盟</span>
+      <span class="brand-text"><strong>天天商盟</strong><small>Tiantian Business Alliance</small></span>
+    </div>
+    <h1>欢迎回来</h1>
+    <p class="sub">登录后可查看会员权益、报名课程、管理企业资料</p>
+
+    <div class="auth-tabs">
+      <button type="button" class="is-active" data-tab="login">登录</button>
+      <button type="button" data-tab="reg">注册</button>
+    </div>
+
+    <form id="formLogin" onsubmit="return false">
+      <div class="auth-field"><label>手机号</label><input type="tel" placeholder="请输入手机号"></div>
+      <div class="auth-field">
+        <label>验证码</label>
+        <div class="row"><input type="text" placeholder="6 位验证码"><button type="button" class="code-btn">获取验证码</button></div>
+      </div>
+      <button class="btn btn-gold auth-submit" type="submit">登录</button>
+      <div class="auth-alt">或</div>
+      <div class="auth-social">
+        <a href="member.html">微信登录</a>
+        <a href="member.html">账号密码登录</a>
+      </div>
+      <p class="auth-legal">登录即表示同意 <a href="#">用户协议</a> 与 <a href="#">隐私政策</a></p>
+    </form>
+
+    <form id="formReg" onsubmit="return false" style="display:none">
+      <div class="auth-field"><label>手机号</label><input type="tel" placeholder="请输入手机号"></div>
+      <div class="auth-field">
+        <label>验证码</label>
+        <div class="row"><input type="text" placeholder="6 位验证码"><button type="button" class="code-btn">获取验证码</button></div>
+      </div>
+      <div class="auth-field"><label>设置密码</label><input type="password" placeholder="至少 6 位"></div>
+      <div class="auth-field"><label>企业名称（选填）</label><input type="text" placeholder="注册后可完善"></div>
+      <button class="btn btn-gold auth-submit" type="submit">注册并登录</button>
+      <p class="auth-legal">注册即表示同意 <a href="#">用户协议</a> 与 <a href="#">隐私政策</a></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.auth-tabs button');
+    var login = document.getElementById('formLogin');
+    var reg = document.getElementById('formReg');
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('is-active'); });
+        b.classList.add('is-active');
+        var isLogin = b.getAttribute('data-tab') === 'login';
+        login.style.display = isLogin ? '' : 'none';
+        reg.style.display = isLogin ? 'none' : '';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

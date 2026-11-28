@@ -1,0 +1,8 @@
+node_modules
+.next
+data
+.pgdata
+shots
+*.log
+.DS_Store
+.env*.local
