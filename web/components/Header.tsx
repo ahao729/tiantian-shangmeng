@@ -46,6 +46,18 @@ export default function Header({ user = false }: { user?: boolean }) {
               {item.label}
             </Link>
           ))}
+          {open ? (
+            <div className={"nav-auth" + (user ? " single" : "")}>
+              {user ? (
+                <Link className="btn btn-gold" href="/member" onClick={() => setOpen(false)}>会员中心</Link>
+              ) : (
+                <>
+                  <Link className="btn btn-outline-dark" href="/login" onClick={() => setOpen(false)}>登录</Link>
+                  <Link className="btn btn-gold" href="/login" onClick={() => setOpen(false)}>注册</Link>
+                </>
+              )}
+            </div>
+          ) : null}
         </nav>
 
         {user ? (
