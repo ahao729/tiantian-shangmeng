@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
-import { createLead } from "@/lib/db";
+import { createLead, listLeads } from "@/lib/db";
+import { currentUser, isAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+export async function GET() {
+  if (!isAdmin(await currentUser())) return NextResponse.json({ error: "无权限" }, { status: 403 });
+  return NextResponse.json(await listLeads());
+}
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));

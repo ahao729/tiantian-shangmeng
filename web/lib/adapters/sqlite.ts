@@ -16,8 +16,10 @@ import {
   type LeadRow,
   type OrderRow,
   type EnrollmentRow,
+  type EventRow,
   type SmsCodeRow,
   MEMBER_FIELDS,
+  EVENT_FIELDS,
   COURSE_FIELDS,
   ARTICLE_FIELDS,
 } from "./types";
@@ -75,6 +77,12 @@ CREATE TABLE IF NOT EXISTS sms_codes (
   id TEXT PRIMARY KEY, phone TEXT NOT NULL, code_hash TEXT NOT NULL,
   expires_at INTEGER NOT NULL, used INTEGER DEFAULT 0, attempts INTEGER DEFAULT 0, created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS events (
+  id TEXT PRIMARY KEY, title TEXT NOT NULL, type TEXT, date TEXT, location TEXT,
+  capacity INTEGER DEFAULT 0, enrolled INTEGER DEFAULT 0, status TEXT NOT NULL DEFAULT '报名中',
+  description TEXT, cover_url TEXT
+);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
 CREATE TABLE IF NOT EXISTS enrollments (
   id TEXT PRIMARY KEY, user_id TEXT NOT NULL, course_slug TEXT NOT NULL,
   order_id TEXT NOT NULL, created_at TEXT NOT NULL
@@ -97,6 +105,8 @@ function db(): any {
   for (const sql of [
     "ALTER TABLE courses ADD COLUMN cover_url TEXT",
     "ALTER TABLE articles ADD COLUMN cover_url TEXT",
+    "ALTER TABLE leads ADD COLUMN note TEXT",
+    "ALTER TABLE events ADD COLUMN cover_url TEXT",
   ]) {
     try { d.exec(sql); } catch { /* 已存在 */ }
   }
@@ -131,6 +141,18 @@ function seed(d: any) {
   if (count(d, "articles") === 0) {
     const ins = d.prepare("INSERT INTO articles (id, slug, title, category, date, author, views, excerpt, featured, status, tags, blocks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
     for (const a of seedArticlesData()) ins.run(a.slug, a.slug, a.title, a.category, a.date, a.author, a.views, a.excerpt, a.featured ? 1 : 0, a.status, JSON.stringify(a.tags), JSON.stringify(a.blocks));
+  }
+  if (count(d, "events") === 0) {
+    const ins = d.prepare("INSERT INTO events (id, title, type, date, location, capacity, enrolled, status, description) VALUES (?,?,?,?,?,?,?,?,?)");
+    ins.run("E1", "企业家沙龙（第 13 期）", "沙龙", "2026.12.18", "广州 · 天河", 40, 26, "报名中", "聚焦资源破局与抱团发展，企业家面对面交流对接。");
+    ins.run("E2", "万企汇资源对接会（东莞专场）", "对接会", "2026.12.05", "东莞", 60, 58, "已结束", "智能制造专场，20 余家企业现场展示与对接。");
+    ins.run("E3", "天天商盟年度峰会", "峰会", "2027.01.16", "广州 · 白云", 300, 0, "草稿", "年度会员大会与资源盛典，正在筹备中。");
+  }
+  if (count(d, "leads") === 0) {
+    const ins = d.prepare("INSERT INTO leads (id, company, contact, phone, need, message, status, created_at, note) VALUES (?,?,?,?,?,?,?,?,?)");
+    ins.run("L1", "某科技公司", "张先生", "13700000001", "组织咨询", "想了解组织诊断服务", "待跟进", "2026-11-28T10:00:00Z", "");
+    ins.run("L2", "某连锁品牌", "李女士", "13800000002", "企业内训", "门店管理内训，约 120 人", "跟进中", "2026-11-27T14:30:00Z", "已发送方案初稿");
+    ins.run("L3", "某制造集团", "王先生", "13900000003", "商学院搭建", "集团商学院搭建咨询", "已签约", "2026-11-25T09:20:00Z", "已签约，12 月启动");
   }
   if (count(d, "orders") === 0) {
     const u = d.prepare("SELECT id FROM users WHERE phone = ?").get("13900000000") as { id: string } | undefined;
@@ -361,5 +383,44 @@ export const sqliteRepo: Repo = {
   async countSmsSince(phone, sinceMs) {
     const rows = db().prepare("SELECT created_at FROM sms_codes WHERE phone = ?").all(phone) as { created_at: string }[];
     return rows.filter((r) => new Date(r.created_at).getTime() >= sinceMs).length;
+  },
+
+  async listEvents() {
+    return db().prepare("SELECT * FROM events ORDER BY date").all() as unknown as EventRow[];
+  },
+  async createEvent(input) {
+    const id = "E" + Date.now().toString(36);
+    db().prepare("INSERT INTO events (id, title, type, date, location, capacity, enrolled, status, description, cover_url) VALUES (?,?,?,?,?,?,?,?,?,?)")
+      .run(id, String(input.title ?? "未命名活动"), String(input.type ?? "沙龙"), String(input.date ?? ""),
+        String(input.location ?? ""), Number(input.capacity ?? 0), Number(input.enrolled ?? 0),
+        String(input.status ?? "报名中"), String(input.description ?? ""), (input.cover_url as string) ?? null);
+    return db().prepare("SELECT * FROM events WHERE id = ?").get(id) as unknown as EventRow;
+  },
+  async updateEvent(id, patch) {
+    const keys = Object.keys(patch).filter((k) => EVENT_FIELDS.includes(k));
+    if (keys.length === 0) return false;
+    db().prepare(`UPDATE events SET ${keys.map((k) => `${k} = ?`).join(", ")} WHERE id = ?`).run(...keys.map((k) => patch[k] as never), id);
+    return true;
+  },
+  async deleteEvent(id) {
+    db().prepare("DELETE FROM events WHERE id = ?").run(id);
+  },
+
+  async updateLead(id, patch) {
+    const keys = Object.keys(patch).filter((k) => ["status", "note"].includes(k));
+    if (keys.length === 0) return false;
+    db().prepare(`UPDATE leads SET ${keys.map((k) => `${k} = ?`).join(", ")} WHERE id = ?`).run(...keys.map((k) => patch[k] as never), id);
+    return true;
+  },
+  async getSettings() {
+    const rows = db().prepare("SELECT key, value FROM settings").all() as { key: string; value: string }[];
+    return Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  },
+  async saveSettings(patch) {
+    const stmt = db().prepare("INSERT INTO settings (key, value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value = excluded.value");
+    for (const [k, v] of Object.entries(patch)) stmt.run(k, String(v));
+  },
+  async updateUserPassword(id, passwordHash) {
+    db().prepare("UPDATE users SET password = ? WHERE id = ?").run(passwordHash, id);
   },
 };

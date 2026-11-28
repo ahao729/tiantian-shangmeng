@@ -10,7 +10,7 @@ export default function CoverUploader({
   compact = false,
 }: {
   id: string;
-  kind: "course" | "news";
+  kind: "course" | "news" | "event";
   value?: string | null;
   onDone: (url: string) => void;
   compact?: boolean;
@@ -31,7 +31,7 @@ export default function CoverUploader({
       setErr(d.error || "上传失败");
       return;
     }
-    const patchUrl = kind === "course" ? `/api/courses/${id}` : `/api/articles/${id}`;
+    const patchUrl = kind === "course" ? `/api/courses/${id}` : kind === "news" ? `/api/articles/${id}` : `/api/events/${id}`;
     const p = await fetch(patchUrl, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },

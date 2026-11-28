@@ -105,6 +105,19 @@ export type SmsCodeRow = {
   created_at: string;
 };
 
+export type EventRow = {
+  id: string;
+  title: string;
+  type: string;
+  date: string;
+  location: string;
+  capacity: number;
+  enrolled: number;
+  status: string;
+  description: string;
+  cover_url?: string | null;
+};
+
 export type EnrollmentRow = {
   id: string;
   user_id: string;
@@ -156,9 +169,21 @@ export interface Repo {
   markSmsUsed(id: string): Promise<void>;
   bumpSmsAttempts(id: string): Promise<number>;
   countSmsSince(phone: string, sinceMs: number): Promise<number>;
+
+  listEvents(): Promise<EventRow[]>;
+  createEvent(input: Record<string, unknown>): Promise<EventRow>;
+  updateEvent(id: string, patch: Record<string, unknown>): Promise<boolean>;
+  deleteEvent(id: string): Promise<void>;
+
+  updateLead(id: string, patch: Record<string, unknown>): Promise<boolean>;
+  getSettings(): Promise<Record<string, string>>;
+  saveSettings(patch: Record<string, string>): Promise<void>;
+  updateUserPassword(id: string, passwordHash: string): Promise<void>;
 }
 
 export const MEMBER_FIELDS = ["short", "name", "industry", "city", "desc", "contact", "phone", "level", "status", "expiry"];
+export const EVENT_FIELDS = ["title", "type", "date", "location", "capacity", "enrolled", "status", "description", "cover_url"];
+
 export const COURSE_FIELDS = ["title", "category", "teacher", "duration", "location", "date", "price", "seats", "enrolled", "status", "cover", "cover_url", "excerpt"];
 export const ARTICLE_FIELDS = ["title", "category", "date", "author", "excerpt", "status", "featured", "cover_url"];
 

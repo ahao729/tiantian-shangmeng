@@ -116,6 +116,12 @@ web/
 | POST | `/api/upload` | admin |
 | GET | `/api/uploads/[...key]` | 公开（本地或 S3 代理） |
 | GET | `/api/health` | 公开（数据库类型与数据量自检） |
+| GET/POST | `/api/events` | 公开 / admin |
+| PATCH/DELETE | `/api/events/[id]` | admin |
+| GET | `/api/leads` | admin |
+| PATCH | `/api/leads/[id]`（`status` / `note`） | admin |
+| GET/PATCH | `/api/settings` | admin |
+| POST | `/api/auth/password` | 登录（修改自己密码） |
 | GET/POST | `/api/orders` · `/api/orders?all=1`（管理员查全部） | 登录 |
 | GET/PATCH | `/api/orders/[id]`（`action`: `pay` / `cancel` / `refund`） | 本人 / admin |
 
@@ -234,6 +240,17 @@ web/
 | 绑定课程后 | 课程接口与详情页均带封面，卡片正常渲染 |
 | S3 驱动（s3rver 验证） | `driver=s3`，返回对象 URL，下载 `200` 且 **MD5 与源文件一致** |
 
+
+**后台补全（SQLite 实测）**
+
+| 场景 | 结果 |
+|---|---|
+| 活动列表 / 新建 / 改状态 / 删除 | 全部 `200/201`，种子 3 场活动 |
+| 线索列表 / 改状态 / 存备注 | `200`，L1 状态与备注已落库 |
+| 平台设置读写 | `200`，保存后可读回 |
+| 修改密码 | `200`，新密码可登录，旧密码失效 |
+| 三个页面 | `/admin/events`、`/admin/leads`、`/admin/settings` 均 `200` |
+| Postgres 回归 | 活动 3、线索 3、设置可读，`/api/health` 正常 |
 
 **Docker**
 

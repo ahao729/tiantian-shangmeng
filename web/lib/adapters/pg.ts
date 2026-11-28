@@ -13,8 +13,10 @@ import {
   type LeadRow,
   type OrderRow,
   type EnrollmentRow,
+  type EventRow,
   type SmsCodeRow,
   MEMBER_FIELDS,
+  EVENT_FIELDS,
   COURSE_FIELDS,
   ARTICLE_FIELDS,
   buildUpdate,
@@ -79,13 +81,49 @@ CREATE TABLE IF NOT EXISTS sms_codes (
   id text PRIMARY KEY, phone text NOT NULL, code_hash text NOT NULL,
   expires_at bigint NOT NULL, used integer DEFAULT 0, attempts integer DEFAULT 0, created_at text NOT NULL
 );
+CREATE TABLE IF NOT EXISTS events (
+  id text PRIMARY KEY, title text NOT NULL, type text, date text, location text,
+  capacity integer DEFAULT 0, enrolled integer DEFAULT 0, status text NOT NULL DEFAULT '报名中',
+  description text, cover_url text
+);
+CREATE TABLE IF NOT EXISTS settings (key text PRIMARY KEY, value text);
 CREATE TABLE IF NOT EXISTS enrollments (
   id text PRIMARY KEY, user_id text NOT NULL, course_slug text NOT NULL,
   order_id text NOT NULL, created_at text NOT NULL
 );
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS note text;
+ALTER TABLE events ADD COLUMN IF NOT EXISTS cover_url text;
 `;
 
 
+
+async function seedEvents(client: PoolClient): Promise<void> {
+  const rows = [
+    ["E1", "企业家沙龙（第 13 期）", "沙龙", "2026.12.18", "广州 · 天河", 40, 26, "报名中", "聚焦资源破局与抱团发展，企业家面对面交流对接。"],
+    ["E2", "万企汇资源对接会（东莞专场）", "对接会", "2026.12.05", "东莞", 60, 58, "已结束", "智能制造专场，20 余家企业现场展示与对接。"],
+    ["E3", "天天商盟年度峰会", "峰会", "2027.01.16", "广州 · 白云", 300, 0, "草稿", "年度会员大会与资源盛典，正在筹备中。"],
+  ];
+  for (const r of rows) {
+    await client.query(
+      "INSERT INTO events (id, title, type, date, location, capacity, enrolled, status, description) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT (id) DO NOTHING",
+      r
+    );
+  }
+}
+
+async function seedLeads(client: PoolClient): Promise<void> {
+  const rows = [
+    ["L1", "某科技公司", "张先生", "13700000001", "组织咨询", "想了解组织诊断服务", "待跟进", "2026-11-28T10:00:00Z", ""],
+    ["L2", "某连锁品牌", "李女士", "13800000002", "企业内训", "门店管理内训，约 120 人", "跟进中", "2026-11-27T14:30:00Z", "已发送方案初稿"],
+    ["L3", "某制造集团", "王先生", "13900000003", "商学院搭建", "集团商学院搭建咨询", "已签约", "2026-11-25T09:20:00Z", "已签约，12 月启动"],
+  ];
+  for (const r of rows) {
+    await client.query(
+      "INSERT INTO leads (id, company, contact, phone, need, message, status, created_at, note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT (id) DO NOTHING",
+      r
+    );
+  }
+}
 
 async function ensureDemoAccounts(): Promise<void> {
   for (const u of seedUsers()) {
@@ -125,21 +163,25 @@ async function init(): Promise<void> {
   const u = await pool().query("SELECT COUNT(*)::int AS c FROM users");
   if (Number(u.rows[0].c) === 0) {
     await seed();
-    return;
   }
   await ensureDemoAccounts();
-  const o = await pool().query("SELECT COUNT(*)::int AS c FROM orders");
-  if (Number(o.rows[0].c) === 0) {
-    const client = await pool().connect();
-    try {
-      await client.query("BEGIN");
-      await seedOrders(client);
-      await client.query("COMMIT");
-    } catch {
-      await client.query("ROLLBACK");
-    } finally {
-      client.release();
-    }
+  await fillIfEmpty("orders", seedOrders);
+  await fillIfEmpty("events", seedEvents);
+  await fillIfEmpty("leads", seedLeads);
+}
+
+async function fillIfEmpty(table: string, seeder: (c: PoolClient) => Promise<void>): Promise<void> {
+  const r = await pool().query(`SELECT COUNT(*)::int AS c FROM ${table}`);
+  if (Number(r.rows[0].c) > 0) return;
+  const client = await pool().connect();
+  try {
+    await client.query("BEGIN");
+    await seeder(client);
+    await client.query("COMMIT");
+  } catch {
+    await client.query("ROLLBACK");
+  } finally {
+    client.release();
   }
 }
 
@@ -178,6 +220,8 @@ async function seed(): Promise<void> {
       );
     }
     await seedOrders(client);
+    await seedEvents(client);
+    await seedLeads(client);
     await client.query("COMMIT");
   } catch (e) {
     await client.query("ROLLBACK");
@@ -480,5 +524,57 @@ export const pgRepo: Repo = {
     await ready();
     const r = await pool().query("SELECT created_at FROM sms_codes WHERE phone = $1", [phone]);
     return r.rows.filter((row) => new Date(row.created_at).getTime() >= sinceMs).length;
+  },
+
+  async listEvents() {
+    await ready();
+    const r = await pool().query("SELECT * FROM events ORDER BY date");
+    return r.rows as EventRow[];
+  },
+  async createEvent(input) {
+    await ready();
+    const id = "E" + Date.now().toString(36);
+    const r = await pool().query(
+      "INSERT INTO events (id, title, type, date, location, capacity, enrolled, status, description, cover_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *",
+      [id, String(input.title ?? "未命名活动"), String(input.type ?? "沙龙"), String(input.date ?? ""),
+        String(input.location ?? ""), Number(input.capacity ?? 0), Number(input.enrolled ?? 0),
+        String(input.status ?? "报名中"), String(input.description ?? ""), (input.cover_url as string) ?? null]
+    );
+    return r.rows[0] as EventRow;
+  },
+  async updateEvent(id, patch) {
+    await ready();
+    const q = buildUpdate("events", EVENT_FIELDS, patch, id);
+    if (!q) return false;
+    await pool().query(q.text, q.values);
+    return true;
+  },
+  async deleteEvent(id) {
+    await ready();
+    await pool().query("DELETE FROM events WHERE id = $1", [id]);
+  },
+
+  async updateLead(id, patch) {
+    await ready();
+    const keys = Object.keys(patch).filter((k) => ["status", "note"].includes(k));
+    if (keys.length === 0) return false;
+    const sets = keys.map((k, i) => `${k} = $${i + 1}`).join(", ");
+    await pool().query(`UPDATE leads SET ${sets} WHERE id = $${keys.length + 1}`, [...keys.map((k) => patch[k]), id]);
+    return true;
+  },
+  async getSettings() {
+    await ready();
+    const r = await pool().query("SELECT key, value FROM settings");
+    return Object.fromEntries(r.rows.map((row) => [row.key, row.value]));
+  },
+  async saveSettings(patch) {
+    await ready();
+    for (const [k, v] of Object.entries(patch)) {
+      await pool().query("INSERT INTO settings (key, value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value", [k, String(v)]);
+    }
+  },
+  async updateUserPassword(id, passwordHash) {
+    await ready();
+    await pool().query("UPDATE users SET password = $1 WHERE id = $2", [passwordHash, id]);
   },
 };

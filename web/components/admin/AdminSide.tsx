@@ -19,7 +19,7 @@ const GROUPS = [
     items: [
       { href: "/admin/courses", label: "课程管理", icon: "book" },
       { href: "/admin/news", label: "资讯管理", icon: "receipt" },
-      { href: "#", label: "活动管理", icon: "calendar" },
+      { href: "/admin/events", label: "活动管理", icon: "calendar" },
     ],
   },
   { title: "线索", items: [{ href: "#", label: "咨询线索", icon: "link" }] },

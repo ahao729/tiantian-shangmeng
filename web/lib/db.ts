@@ -51,3 +51,13 @@ export const latestSmsCode = repo.latestSmsCode.bind(repo);
 export const markSmsUsed = repo.markSmsUsed.bind(repo);
 export const bumpSmsAttempts = repo.bumpSmsAttempts.bind(repo);
 export const countSmsSince = repo.countSmsSince.bind(repo);
+
+export const listEvents = repo.listEvents.bind(repo);
+export const createEvent = repo.createEvent.bind(repo);
+export const updateEvent = repo.updateEvent.bind(repo);
+export const deleteEvent = repo.deleteEvent.bind(repo);
+
+export const updateLead = repo.updateLead.bind(repo);
+export const getSettings = repo.getSettings.bind(repo);
+export const saveSettings = repo.saveSettings.bind(repo);
+export const updateUserPassword = repo.updateUserPassword.bind(repo);
