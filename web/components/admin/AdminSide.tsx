@@ -33,7 +33,7 @@ export default function AdminSide() {
   return (
     <aside className="admin-side">
       <div className="admin-brand">
-        <span className="brand-mark">盟</span>
+        <img className="brand-seal" src="/images/logo-seal.png" alt="天天商盟" width={32} height={32} />
         <div><b>天天商盟</b><small>ADMIN CONSOLE</small></div>
       </div>
       {GROUPS.map((g) => (

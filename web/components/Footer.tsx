@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <span className="brand-mark">盟</span>
+            <img className="brand-seal" src="/images/logo-seal.png" alt="天天商盟" width={46} height={46} />
             <div className="footer-slogan">心向商海，行稳致远</div>
             <p>天天商盟——汇聚万企、结盟共赢、赋能成长的企业家资源与成长平台。</p>
           </div>

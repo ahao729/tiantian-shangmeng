@@ -28,7 +28,7 @@ export default function Header({ user = false }: { user?: boolean }) {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="天天商盟首页">
-          <span className="brand-mark">盟</span>
+          <img className="brand-seal" src="/images/logo-seal.png" alt="天天商盟" width={44} height={44} />
           <span className="brand-text">
             <strong>天天商盟</strong>
             <small>Tiantian Business Alliance</small>

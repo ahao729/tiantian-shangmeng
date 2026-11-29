@@ -85,7 +85,7 @@ export default function LoginForm() {
       <Link className="auth-back" href="/">← 返回首页</Link>
       <div className="auth-card">
         <div className="brand auth-logo">
-          <span className="brand-mark">盟</span>
+          <img className="brand-seal" src="/images/logo-seal.png" alt="天天商盟" width={44} height={44} />
           <span className="brand-text">
             <strong>天天商盟</strong>
             <small>Tiantian Business Alliance</small>

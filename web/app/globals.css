@@ -929,3 +929,8 @@ img{display:block;max-width:100%}
   .side-nav { top: 68px; }
   .panel[id] { scroll-margin-top: 144px; }
 }
+
+/* ---- 品牌印章 ---- */
+.brand-seal{width:44px;height:44px;object-fit:contain;flex-shrink:0}
+.footer-brand .brand-seal{width:46px;height:46px;margin-bottom:18px}
+.admin-brand .brand-seal{width:32px;height:32px}
