@@ -22,7 +22,7 @@ export default function FounderPage() {
           <div className="page-hero-inner split">
             <div className="page-hero-media">
               <figure className="portrait-frame" style={{ width: "min(100%,380px)" }}>
-                <img src="/images/founder-hero.jpg" alt="邢昊天 邢总" />
+                <img src="/images/founder-hero.jpg" alt="邢昊天" />
               </figure>
             </div>
             <div>
@@ -30,7 +30,6 @@ export default function FounderPage() {
               <p className="kicker">创始人 · 邢昊天</p>
               <h1 style={{ marginBottom: 6 }}>
                 邢昊天
-                <span style={{ fontSize: ".4em", color: "var(--gold-400)", letterSpacing: ".1em", marginLeft: 16, fontWeight: 400, fontFamily: "var(--font-body)" }}>邢总</span>
               </h1>
               <p style={{ fontSize: 14, letterSpacing: ".12em", color: "rgba(255,255,255,.6)", marginBottom: 22 }}>
                 《天天商盟》平台创始人 · 万企汇董事长 · 百推书院院长
@@ -51,7 +50,7 @@ export default function FounderPage() {
         <div className="container">
           <SectionHead align="left" kicker="个人简介" title="在商海中，做那个「行稳致远」的人" />
           <div className="bio-body" style={{ maxWidth: 880 }}>
-            <p>邢昊天（邢总），《天天商盟》平台创始人、万企汇董事长、百推书院院长。长期深耕企业培训与商协会生态，是集「名师智慧、产业资源、心理洞察」于一身的实战型商界领袖。</p>
+            <p>邢昊天，《天天商盟》平台创始人、万企汇董事长、百推书院院长。长期深耕企业培训与商协会生态，是集「名师智慧、产业资源、心理洞察」于一身的实战型商界领袖。</p>
             <p>作为<span className="hl">全国百强讲师</span>与<span className="hl">企业培训师</span>，他常年为企业家与管理者授课，擅长把复杂的经营问题拆解成可执行的方法；作为<span className="hl">国际认证心理咨询师</span>，他更懂人、懂团队、懂组织背后的情绪与关系，让管理不止于制度，更抵达人心。</p>
             <p>他主导为<span className="hl">五百强企业搭建商学院</span>，并在多家商协会任职，积累了丰富的企业与社会资源。他相信：企业的长期主义，不是跑得快，而是走得稳。</p>
             <div className="bio-tags">

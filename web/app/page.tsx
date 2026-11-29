@@ -78,12 +78,12 @@ export default function HomePage() {
         <div className="container founder-inner">
           <div className="founder-media">
             <div className="avatar-ring">
-              <img src="/images/founder-avatar.jpg?v=6" alt="邢昊天 邢总" />
+              <img src="/images/founder-avatar.jpg?v=6" alt="邢昊天" />
             </div>
           </div>
           <div className="founder-copy">
             <p className="kicker">创始人 · 邢昊天</p>
-            <h2 className="founder-name">邢昊天<span>邢总</span></h2>
+            <h2 className="founder-name">邢昊天</h2>
             <p className="founder-role">《天天商盟》平台创始人 · 万企汇董事长 · 百推书院院长</p>
             <p className="founder-quote">「心向商海，行稳致远。」</p>
             <p className="founder-desc">
