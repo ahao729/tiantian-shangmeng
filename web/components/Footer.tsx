@@ -48,7 +48,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 天天商盟 Tiantian Business Alliance. 保留所有权利。</span>
+          <span>© 2026 天天商盟 Tian Tian Shang Meng. 保留所有权利。</span>
           <span>ICP备案号：待备案 ｜ <a href="#">用户协议</a> ｜ <a href="#">隐私政策</a></span>
         </div>
       </div>
