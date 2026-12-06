@@ -69,3 +69,16 @@ npx vercel link
 npx vercel env add DATABASE_URL production
 npx vercel deploy --prod
 ```
+
+## 绑定自定义域名（ttsm.top）
+
+1. 项目 → Settings → Domains → Add Domain，**只填 `ttsm.top`**（勾选 `Redirect apex domains to www` 时会自动补 `www.ttsm.top`，不要两行都手填，否则报 `Domain overlaps`）
+2. 到域名服务商添加解析（以 Vercel 页面显示为准）：
+
+| 类型 | 主机记录 | 值 |
+|---|---|---|
+| A | `@` | `76.76.21.21` |
+| CNAME | `www` | `cname.vercel-dns.com` |
+
+3. 等待状态变为 `Valid Configuration`（证书自动签发）
+4. 项目 → Settings → Environment Variables 添加 `NEXT_PUBLIC_SITE_URL=https://ttsm.top`（Production + Preview），再 Redeploy
