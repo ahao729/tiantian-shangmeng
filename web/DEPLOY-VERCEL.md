@@ -81,4 +81,4 @@ npx vercel deploy --prod
 | CNAME | `www` | `cname.vercel-dns.com` |
 
 3. 等待状态变为 `Valid Configuration`（证书自动签发）
-4. 项目 → Settings → Environment Variables 添加 `NEXT_PUBLIC_SITE_URL=https://ttsm.top`（Production + Preview），再 Redeploy
+4. 项目 → Settings → Environment Variables 添加 `NEXT_PUBLIC_SITE_URL=https://www.ttsm.top`（Production + Preview），再 Redeploy

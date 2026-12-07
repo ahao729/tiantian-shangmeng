@@ -1,6 +1,6 @@
 # 天天商盟 · Next.js 工程
 
-**线上**：https://ttsm.top（Vercel）· 数据库：Neon Postgres（Singapore）
+**线上**：https://www.ttsm.top（Vercel，apex 308 跳转）· 数据库：Neon Postgres（Singapore）
 
 静态原型（15 个 HTML 页面）重构为：**共享组件 + App Router 路由 + 自建后端（SQLite / Postgres 双适配 + 会话鉴权 + CRUD）**，视觉复用原 `site.css`。
 
