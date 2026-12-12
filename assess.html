@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 成熟度自测 · 天天商盟</title>
+<meta name="description" content="15 道选择题，3 分钟看清你的公司在 AI 落地这条路上排第几。输出 L1–L4 分级报告、五维得分与三条行动建议。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="天天商盟首页">
+      <span class="brand-mark">盟</span>
+      <span class="brand-text"><strong>天天商盟</strong><small>Tiantian Business Alliance</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="ai.html" class="active">企业AI落地</a>
+      <a href="baitui.html">百推书院</a>
+      <a href="ip.html">创始人IP</a>
+      <a href="wanqi.html">万企汇</a>
+      <a href="news.html">案例与观点</a>
+      <a href="founder.html">关于我们</a>
+    </nav>
+    <div class="header-actions">
+      <a class="link" href="login.html">登录</a>
+      <a class="btn btn-gold btn-sm" href="ai.html#contact">预约诊断</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰</button>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html">首页</a><span class="sep">/</span>
+        <a href="ai.html">企业AI落地</a><span class="sep">/</span><span>AI 成熟度自测</span>
+      </nav>
+      <p class="kicker">免费 · 3 分钟</p>
+      <h1>你的公司，在 AI 落地<br><em>这条路上排第几</em></h1>
+      <p class="lead">15 道选择题，出一份分级报告：你现在处在哪一级、短板在哪、下一步该做什么、哪些钱可以先不花。</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#start">开始测评
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline" href="ai.html">先了解我们怎么做</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Quiz ================= -->
+<section class="section plain" id="start">
+  <div class="container">
+
+    <!-- 题目区 -->
+    <div class="quiz" id="quiz">
+      <div class="quiz-progress"><i id="bar" style="width:0%"></i></div>
+      <div class="quiz-meta">
+        <span>第 <b id="qIdx">1</b> / 15 题</span>
+        <span id="dimName">认知与策略</span>
+      </div>
+
+      <h2 class="quiz-q" id="qText">加载中…</h2>
+      <div class="quiz-opts" id="qOpts"></div>
+
+      <div class="quiz-foot">
+        <button class="btn btn-outline-dark btn-sm" id="backBtn" type="button" disabled>← 上一题</button>
+        <span class="quiz-hint">选择后自动进入下一题 · 大约 3 分钟</span>
+      </div>
+    </div>
+
+    <!-- 结果区 -->
+    <div class="result" id="result" hidden>
+      <div class="result-card">
+        <div class="result-head">
+          <div class="result-lvl" id="rLvl">L3</div>
+          <div>
+            <h2 id="rTitle">局部落地期</h2>
+            <p class="result-score">总分 <b id="rScore">0</b> / 45 · <span id="rPct">0%</span></p>
+          </div>
+        </div>
+
+        <p class="result-desc" id="rDesc"></p>
+
+        <div class="dims" id="rDims"></div>
+
+        <div class="result-block">
+          <h3>接下来三个月，建议你做这几件事</h3>
+          <ol class="advice" id="rAdvice"></ol>
+          <p class="result-note" id="rNote"></p>
+        </div>
+
+        <div class="result-block">
+          <h3>完整报告里还有什么</h3>
+          <ul class="report-list">
+            <li>同规模、同行业的参照区间</li>
+            <li>你这一级的典型失败案例与规避清单</li>
+            <li>三个优先场景的投入产出排序</li>
+            <li>90 天落地路线图（谁负责、多久见效）</li>
+          </ul>
+        </div>
+
+        <div class="result-block">
+          <h3>领取完整版报告（PDF）</h3>
+          <form class="lead-form" action="#" method="post">
+            <div class="lead-grid">
+              <input name="name" type="text" placeholder="姓名" required>
+              <input name="phone" type="tel" placeholder="手机 / 微信" required>
+              <input name="company" type="text" placeholder="公司名称">
+            </div>
+            <div class="lead-foot">
+              <button class="btn btn-gold btn-sm" type="submit">发送完整报告</button>
+              <span class="form-hint">本地演示版本，提交功能待接入。</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="result-foot">
+          <button class="btn btn-outline-dark btn-sm" id="restartBtn" type="button">重新测评</button>
+          <a class="btn-link" href="ai.html#contact">直接找我们做诊断
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="note">本测评用于自查，不构成评估结论。真正要落地，建议做一次面对面的诊断访谈。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="site-footer" id="footer-contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">盟</span>
+        <div class="footer-slogan">心向商海，行稳致远</div>
+        <p>天天商盟——AI 时代的企业商学院。把 AI 装进组织，把方法变成业绩。</p>
+      </div>
+      <div class="footer-col">
+        <h4>业务</h4>
+        <ul>
+          <li><a href="ai.html">企业AI落地</a></li>
+          <li><a href="baitui.html">百推书院</a></li>
+          <li><a href="ip.html">创始人IP</a></li>
+          <li><a href="wanqi.html">万企汇</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>资源</h4>
+        <ul>
+          <li><a href="assess.html">AI 成熟度自测</a></li>
+          <li><a href="ai.html#cases">落地案例</a></li>
+          <li><a href="news.html">案例与观点</a></li>
+          <li><a href="founder.html">创始人介绍</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>联系我们</h4>
+        <ul class="footer-contact">
+          <li><b>联系电话</b><br>400-000-0000</li>
+          <li><b>商务合作</b><br>business@tiantianshangmeng.cn</li>
+          <li><b>扫码添加顾问</b>
+            <div class="qr">
+              <svg width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#002653" stroke-width="3">
+                <rect x="8" y="8" width="26" height="26"/><rect x="62" y="8" width="26" height="26"/><rect x="8" y="62" width="26" height="26"/>
+                <rect x="16" y="16" width="10" height="10" fill="#002653" stroke="none"/><rect x="70" y="16" width="10" height="10" fill="#002653" stroke="none"/>
+                <rect x="16" y="70" width="10" height="10" fill="#002653" stroke="none"/>
+                <rect x="44" y="44" width="8" height="8" fill="#3DD6D0" stroke="none"/>
+                <rect x="44" y="62" width="18" height="18"/><rect x="62" y="44" width="18" height="18"/>
+              </svg>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 天天商盟 Tiantian Business Alliance. 保留所有权利。</span>
+      <span>ICP备案号：待备案 ｜ <a href="#">用户协议</a> ｜ <a href="#">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Mobile Fixed Bar ================= -->
+<div class="mobile-bar">
+  <a class="mb-call" href="tel:4000000000">
+    <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    电话咨询
+  </a>
+  <a class="mb-join" href="ai.html#contact">预约 AI 诊断</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DIMS = ['认知与策略', '工具与场景', '流程与文化', '人才与能力', '治理与规范'];
+
+  var QS = [
+    { d:0, q:'公司有没有明确的 AI 目标和第一负责人？', o:[
+      '没有，也没人负责',
+      '有人提过，但没有明确目标',
+      '有目标，但没落到具体人',
+      '有目标、有负责人、有考核'
+    ]},
+    { d:0, q:'管理层对 AI 的投入态度是什么？', o:[
+      '观望，先看看别人怎么做',
+      '愿意批一笔预算试一次',
+      '已经投入，但没做过复盘',
+      '当长期战略，按季度复盘'
+    ]},
+    { d:0, q:'你知道公司明年在 AI 上要达成什么吗？', o:[
+      '说不清',
+      '大概知道方向',
+      '有具体场景，但没有指标',
+      '有可量化的指标'
+    ]},
+
+    { d:1, q:'目前有多少员工在日常工作中使用 AI？', o:[
+      '几乎没有',
+      '少数几个人',
+      '一个部门在用',
+      '多个部门普遍在用'
+    ]},
+    { d:1, q:'你们用 AI 主要做什么？', o:[
+      '说不清，主要是聊天玩',
+      '写文案、查资料这类通用事',
+      '具体业务环节（报价、客服、报表）',
+      '已经嵌进业务流程或系统'
+    ]},
+    { d:1, q:'有没有跑通过一个「用之前 vs 用之后」的数据对比？', o:[
+      '没有',
+      '有感觉，但拿不出数据',
+      '有一个场景有数据',
+      '多个场景都有数据'
+    ]},
+
+    { d:2, q:'员工用 AI 做出的成果，公司看得见吗？', o:[
+      '完全看不到',
+      '靠个人在群里分享',
+      '有群或文档沉淀',
+      '有专门的知识库和复盘机制'
+    ]},
+    { d:2, q:'新员工入职，会教他怎么用 AI 吗？', o:[
+      '不会',
+      '偶尔口头提一句',
+      '有课程，但不考核',
+      '是入职必修，有考核'
+    ]},
+    { d:2, q:'遇到问题，团队会先想「这个能不能用 AI 解决」吗？', o:[
+      '不会',
+      '个别人会',
+      '部分团队会',
+      '已经是默认动作'
+    ]},
+
+    { d:3, q:'每个部门有没有能教别人的「AI 教练」？', o:[
+      '没有',
+      '有热心人，但没有被授权',
+      '有 1–2 个，但是非正式的',
+      '有明确角色和职责'
+    ]},
+    { d:3, q:'员工培训完之后，真的会用起来吗？', o:[
+      '学完就忘',
+      '少数人坚持在用',
+      '一半左右在用',
+      '大部分在用，还能带新人'
+    ]},
+    { d:3, q:'公司愿意为「AI 能力」付薪酬溢价吗？', o:[
+      '不会',
+      '考虑过，还没落地',
+      '部分岗位会',
+      '已经写进岗位要求和薪酬'
+    ]},
+
+    { d:4, q:'有没有书面的 AI 使用规范？', o:[
+      '没有',
+      '只是口头说过',
+      '有草稿，还没正式发',
+      '有正式文件，并做过培训'
+    ]},
+    { d:4, q:'客户数据、合同这些，能贴进 AI 吗？', o:[
+      '没人管，基本都是随便贴',
+      '说不能，但没有具体标准',
+      '有分级，执行一般',
+      '有分级，也有技术手段管控'
+    ]},
+    { d:4, q:'AI 出错造成的问题，责任怎么划分？', o:[
+      '没想过',
+      '出了问题临时处理',
+      '有基本约定',
+      '有明确的复核与追责机制'
+    ]}
+  ];
+
+  var LEVELS = [
+    { key:'L1', name:'观望期', min:0,  max:11,
+      desc:'你还没真正开始，但这不一定是坏事——大部分钱就是在「一上来就铺太大」上烧掉的。现阶段最该做的不是买工具，是先看清自己的业务里哪一块最值得改。',
+      advice:[
+        '别急着采购工具或报课程，先用两周做一次场景盘点',
+        '指定一个人对 AI 这件事负责，哪怕只是兼职',
+        '选一个「每天重复最多次」的岗位作为试点'
+      ]},
+    { key:'L2', name:'试用期', min:12, max:22,
+      desc:'已经有零星的火苗，但成果锁在个人手里。这个阶段最大的风险是「看起来在动，其实推不动」——每个人都在用，但公司拿不到任何结果。',
+      advice:[
+        '把个人的用法整理成部门可复用的标准动作',
+        '挑一个能拿出数据的场景做正式试点',
+        '先立使用规范，再谈推广，顺序别反'
+      ]},
+    { key:'L3', name:'局部落地期', min:23, max:33,
+      desc:'你已经跑通了至少一个部门，这是最关键也最容易卡住的一级。多数公司停在这里，因为「复制」比「试点」难得多——换个部门就等于从零开始。',
+      advice:[
+        '把试点的方法沉淀成手册，而不是留在人脑里',
+        '在每个部门培养 1–2 个 AI 教练，而不是靠总部推',
+        '把 AI 使用写进岗位职责和考核，否则推广会反弹'
+      ]},
+    { key:'L4', name:'规模化期', min:34, max:45,
+      desc:'AI 已经进了流程和考核，人走方法还在。这一级的重点不是「再多用一点」，而是把能力变成壁垒——对内制度化，对外可输出。',
+      advice:[
+        '从「流程改造」走向「制度固化」，防止人员流动带走能力',
+        '把内部培训体系升级成 AI 商学院，形成自我造血',
+        '把方法对外输出，变成品牌与获客资产'
+      ]}
+  ];
+
+  var answers = new Array(QS.length).fill(null);
+  var idx = 0;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var quizEl = $('quiz'), resultEl = $('result');
+
+  function currentScore() {
+    var t = 0;
+    for (var i = 0; i < answers.length; i++) if (answers[i] != null) t += answers[i];
+    return t;
+  }
+
+  function render() {
+    var q = QS[idx];
+    $('qIdx').textContent = idx + 1;
+    $('dimName').textContent = DIMS[q.d];
+    $('qText').textContent = q.q;
+    $('bar').style.width = Math.round((idx / QS.length) * 100) + '%';
+    $('backBtn').disabled = idx === 0;
+
+    var box = $('qOpts');
+    box.innerHTML = '';
+    q.o.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (answers[idx] === i ? ' is-picked' : '');
+      b.innerHTML = '<span class="k">' + 'ABCD'[i] + '</span><span>' + text + '</span>';
+      b.addEventListener('click', function () { pick(i); });
+      box.appendChild(b);
+    });
+  }
+
+  function pick(i) {
+    answers[idx] = i;
+    if (idx < QS.length - 1) {
+      idx++;
+      render();
+    } else {
+      showResult();
+    }
+  }
+
+  function levelOf(score) {
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (score >= LEVELS[i].min && score <= LEVELS[i].max) return LEVELS[i];
+    }
+    return LEVELS[0];
+  }
+
+  function showResult() {
+    var total = currentScore();
+    var lv = levelOf(total);
+    var maxTotal = QS.length * 3;
+    var pct = Math.round((total / maxTotal) * 100);
+
+    $('rLvl').textContent = lv.key;
+    $('rTitle').textContent = lv.name;
+    $('rScore').textContent = total;
+    $('rPct').textContent = pct + '%';
+    $('rDesc').textContent = lv.desc;
+
+    // 五维得分
+    var dimScores = [0,0,0,0,0], dimMax = [0,0,0,0,0];
+    QS.forEach(function (q, i) {
+      dimMax[q.d] += 3;
+      if (answers[i] != null) dimScores[q.d] += answers[i];
+    });
+    var lowest = 0;
+    dimScores.forEach(function (v, i) {
+      if (v / dimMax[i] < dimScores[lowest] / dimMax[lowest]) lowest = i;
+    });
+
+    var wrap = $('rDims');
+    wrap.innerHTML = '';
+    DIMS.forEach(function (name, i) {
+      var val = dimScores[i], mx = dimMax[i];
+      var w = Math.round((val / mx) * 100);
+      var row = document.createElement('div');
+      row.className = 'dim' + (i === lowest ? ' is-low' : '');
+      row.innerHTML =
+        '<span class="dim-name">' + name + '</span>' +
+        '<span class="dim-bar"><i style="width:' + w + '%"></i></span>' +
+        '<span class="dim-val">' + val + '/' + mx + '</span>';
+      wrap.appendChild(row);
+    });
+
+    // 三条建议
+    var ol = $('rAdvice');
+    ol.innerHTML = '';
+    lv.advice.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      ol.appendChild(li);
+    });
+
+    // 短板单独提示
+    $('rNote').innerHTML = '你的短板维度是 <b>' + DIMS[lowest] + '</b>（' +
+      dimScores[lowest] + '/' + dimMax[lowest] + '），这一项优先补，效果最明显。';
+
+    quizEl.hidden = true;
+    resultEl.hidden = false;
+    window.scrollTo({ top: document.querySelector('#start').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  $('backBtn').addEventListener('click', function () {
+    if (idx > 0) { idx--; render(); }
+  });
+
+  $('restartBtn').addEventListener('click', function () {
+    answers = new Array(QS.length).fill(null);
+    idx = 0;
+    resultEl.hidden = true;
+    quizEl.hidden = false;
+    render();
+    window.scrollTo({ top: document.querySelector('#start').offsetTop - 80, behavior: 'smooth' });
+  });
+
+  render();
+
+  // 导航
+  var toggle = $('navToggle'), nav = document.querySelector('.nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.textContent = open ? '✕' : '☰';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+})();
+</script>
+</body>
+</html>

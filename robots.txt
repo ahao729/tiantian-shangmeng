@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /member
+Disallow: /login
+Disallow: /checkout
+
+Sitemap: https://ttsm.top/sitemap.xml

@@ -1,0 +1,13 @@
+# 静态站部署：不要把 Next.js 工程和本地资料当成静态资源上传
+web/
+shots/
+.git/
+.pnpm-store/
+node_modules/
+
+# 密钥绝对不能上传
+.deploy_key
+.deploy_key.pub
+
+# 内部文档
+*.md
